@@ -9,10 +9,12 @@ I built it to learn how terminals work: how a program talks to a shell, what esc
 ## Features
 
 - Runs your normal shell, and full-screen programs like `vim` and `less`
-- 16 text colours, with a theme you can edit
+- 16 theme colours you can edit, plus 256 colours and true colour
+- Unicode text such as `æøå`, line drawing and block graphics
 - 10,000 lines of scrollback
-- Resizable window
-- Select, copy and paste
+- Resizable window that re-wraps long lines
+- A separate screen for programs like `vim`, so your old text comes back afterwards
+- Select, copy and paste, without pasted lines running by themselves
 
 ## Build and run
 
@@ -34,7 +36,7 @@ Start it from the project folder, because it loads the font from there.
 
 | Key | Action |
 |---|---|
-| Mouse wheel | Scroll |
+| Mouse wheel | Scroll (moves the cursor in `vim` and `less`) |
 | Shift + PageUp / PageDown | Scroll one page |
 | Drag with the mouse | Select text |
 | Ctrl + Shift + C | Copy |
@@ -54,10 +56,10 @@ The colours are in the `theme` list in `terminal.c`, written as red, green, blue
 
 ## Not supported yet
 
-- Characters outside ASCII, such as `æøå` and line-drawing symbols
-- Restoring the old screen after quitting programs like `vim`
-- Safe multi-line paste: each pasted line runs straight away
-- Re-wrapping long lines when the window gets narrower
+- Emoji and other characters the font doesn't have (shown as `?`)
+- Mouse clicks inside programs like `vim` and `htop`
+- Italic and underlined text
+- Tabs and split windows
 
 ## Font
 
