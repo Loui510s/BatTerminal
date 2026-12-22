@@ -1,24 +1,25 @@
-{ lib, stdenv, raylib, makeDesktopItem, copyDesktopItems, src }:
+{ lib, stdenv, raylib, pkg-config, makeDesktopItem, copyDesktopItems, src }:
 
 stdenv.mkDerivation {
   pname = "batterminal";
   version = "0.1";
   inherit src;
 
-  nativeBuildInputs = [ copyDesktopItems ];
+  nativeBuildInputs = [ pkg-config copyDesktopItems ];
   buildInputs = [ raylib ];
 
   buildPhase = ''
     runHook preBuild
-    make        # or your exact build command, e.g. $CC -O2 src/*.c -lraylib -lm -o batterminal
+    $CC -Wall -Wextra -O2 terminal.c -o batterminal \
+      -DFONT_PATH="\"$out/share/batterminal/overpass-mono-light.otf\"" \
+      $(pkg-config --cflags --libs raylib)
     runHook postBuild
   '';
 
   installPhase = ''
     runHook preInstall
     install -Dm755 batterminal $out/bin/batterminal
-    # if you load fonts/assets from files:
-    # mkdir -p $out/share/batterminal && cp -r assets $out/share/batterminal/
+    install -Dm644 overpass-mono-light.otf $out/share/batterminal/overpass-mono-light.otf
     runHook postInstall
   '';
 
@@ -27,7 +28,7 @@ stdenv.mkDerivation {
       name = "batterminal";
       desktopName = "BatTerminal";
       exec = "batterminal";
-      icon = "utilities-terminal";   # swap for your own icon later
+      icon = "utilities-terminal";
       comment = "Lou510s's terminal";
       categories = [ "System" "TerminalEmulator" ];
     })

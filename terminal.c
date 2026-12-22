@@ -19,6 +19,9 @@
 #define HISTORY 10000  // how many old lines to remember
 #define HISTORY_SIZE (HISTORY + MAX_ROWS)
 #define FONT_SIZE 21
+#ifndef FONT_PATH
+#define FONT_PATH "overpass-mono-light.otf"  // the installed app sets this at build time
+#endif
 
 // ---------- your theme: { red, green, blue, 255 } ----------
 static const Color theme[17] = {
@@ -756,8 +759,7 @@ static Font load_font(void) {
     int list[1024], n = 0;
     for (size_t i = 0; i < sizeof ranges / sizeof ranges[0]; i++)
         for (int ch = ranges[i][0]; ch <= ranges[i][1]; ch++) list[n++] = ch;
-    return LoadFontEx("overpass-mono-light.otf", FONT_SIZE, list, n);
-}
+   return LoadFontEx(FONT_PATH, FONT_SIZE, list, n);}
 
 int main(void) {
     setlocale(LC_CTYPE, "C.UTF-8");  // for wcwidth()
