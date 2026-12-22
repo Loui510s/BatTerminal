@@ -2,8 +2,6 @@
 
 A small terminal emulator for Linux, written from scratch in C with [raylib](https://www.raylib.com/).
 
-![BatTerminal running in a dark red window](screenshot.png)
-
 I built it to learn how terminals work: how a program talks to a shell, what escape codes are, and how text ends up on the screen.
 
 ## Features
