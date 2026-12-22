@@ -334,7 +334,7 @@ int main(void) {
     }
 
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-    InitWindow(900, 600, "My terminal");
+    InitWindow(900, 600, "BatTerminal");
     SetExitKey(KEY_NULL);  // Esc shouldn't close the window
     SetTargetFPS(60);
 
